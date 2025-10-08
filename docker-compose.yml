@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  promo-bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      TELEGRAM_TOKEN: "${TELEGRAM_TOKEN}"
+      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID}"
+      KEYWORD: "${KEYWORD:-bug}"
+      PAUSE_SECONDS: "${PAUSE_SECONDS:-300}"
+      HEADLESS: "true"
+      MAX_SCROLLS: "10"
+    volumes:
+      - ./cookies.json:/app/cookies.json:ro
+      - ./state.json:/app/state.json
